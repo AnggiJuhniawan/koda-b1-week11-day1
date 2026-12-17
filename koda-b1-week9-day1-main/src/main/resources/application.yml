@@ -76,6 +76,10 @@ logging:
     level: "%5p [CorrelationId=%X{CorrelationId:-none}]"
     
 kodastore:
+  notification:
+    base-url: ${NOTIFICATION_BASE_URL:http://127.0.0.1:9097}
+    connect-timeout-ms: 300
+    read-timeout-ms: 700
   reservation:
     job-enabled: true
     delay-ms: 15000

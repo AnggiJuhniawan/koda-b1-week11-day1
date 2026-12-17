@@ -43,6 +43,21 @@ Content-Type: application/json
   "password": "@appDEV1234!!!!!!!"
 }
 
+### NOTIFIKASI
+GET {{api}}/demo/notifications/EVT-42
+Authorization: Bearer {{masuk.response.body.$.accessToken}}
+
+### KIRIM NOTIFIKASI
+POST {{api}}/demo/notifications
+Authorization: Bearer {{masuk.response.body.$.accessToken}}
+Content-Type: application/json
+
+{
+  "eventId": "EVT-55",
+  "recipientRef": "User-7",
+  "template": "RESERVATION_HELD"
+}
+
 ### 06 • Prediksi 200, cocokkan id dengan respons 03
 GET {{api}}/auth/me
 Authorization: Bearer {{masuk.response.body.$.accessToken}}

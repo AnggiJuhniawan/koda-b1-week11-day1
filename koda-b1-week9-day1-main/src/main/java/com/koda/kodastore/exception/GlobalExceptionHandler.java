@@ -27,6 +27,7 @@ import org.springframework.web.multipart.support.MissingServletRequestPartExcept
 
 import com.koda.kodastore.categories.exception.CategoryNotFoundException;
 import com.koda.kodastore.common.filter.CorrelationIdFilter;
+import com.koda.kodastore.notification.exception.NotificationException;
 import com.koda.kodastore.product.exception.InvalidProductRequestException;
 import com.koda.kodastore.product.exception.ProductNotFoundException;
 import com.koda.kodastore.product.exception.ProductRuleViolationException;
@@ -228,5 +229,10 @@ public class GlobalExceptionHandler {
                                 .status(status)
                                 .contentType(MediaType.APPLICATION_PROBLEM_JSON)
                                 .body(detail);
+        }
+
+        @ExceptionHandler(NotificationException.class)
+        public ResponseEntity<ProblemDetail> handleNotification(NotificationException e) {
+                return problem(e.getStatus(), e.getMessage());
         }
 }

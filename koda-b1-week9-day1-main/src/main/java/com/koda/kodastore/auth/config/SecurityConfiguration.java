@@ -48,6 +48,10 @@ public class SecurityConfiguration {
                                                                 "/api/v1/products/catalog")
                                                 .permitAll()
                                                 .requestMatchers(HttpMethod.GET, "/api/v1/auth/me").authenticated()
+                                                .requestMatchers(HttpMethod.GET, "/api/v1/demo/notifications/{eventId}")
+                                                .hasRole("CUSTOMER")
+                                                .requestMatchers(HttpMethod.POST, "/api/v1/demo/notifications")
+                                                .hasRole("CUSTOMER")
                                                 .anyRequest().denyAll())
                                 .exceptionHandling(errors -> errors
                                                 .authenticationEntryPoint(new BearerTokenAuthenticationEntryPoint()))

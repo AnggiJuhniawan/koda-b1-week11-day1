@@ -1,5 +1,5 @@
 package com.koda.kodastore.reservation.models;
 
 public enum ReservationStatus {
-    HELD, EXIPIRED
+    HELD, EXPIRED
 }

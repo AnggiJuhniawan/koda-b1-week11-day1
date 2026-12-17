@@ -51,7 +51,7 @@ public class StockReservation {
         if (status != ReservationStatus.HELD || expiresAt.isAfter(now)) {
             return false;
         }
-        status = ReservationStatus.EXIPIRED;
+        status = ReservationStatus.EXPIRED;
         return true;
     }
 }
