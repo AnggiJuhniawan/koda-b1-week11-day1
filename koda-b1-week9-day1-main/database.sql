@@ -92,4 +92,9 @@
 
 -- ORDER BY p.id;
 
-DELETE FROM flyway_schema_history WHERE version = '7';
+-- DELETE FROM flyway_schema_history WHERE version = '7';
+-- SELECT id, name, stock, version FROM products ORDER BY id;
+
+-- SELECT COUNT(*) AS total_reservations FROM stock_reservations;
+
+SELECT COUNT(*) AS total_notifications FROM resevation_notifications;

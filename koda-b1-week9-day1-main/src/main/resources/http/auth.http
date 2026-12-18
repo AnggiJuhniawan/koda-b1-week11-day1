@@ -47,6 +47,27 @@ Content-Type: application/json
 GET {{api}}/demo/notifications/EVT-42
 Authorization: Bearer {{masuk.response.body.$.accessToken}}
 
+### Reservasi berhasil dan dapet notif
+# @name reservasiBerhasil
+POST {{api}}/reservations
+Authorization: Bearer {{masuk.response.body.$.accessToken}}
+Content-Type: application/json
+
+{
+  "productId": 1,
+  "quantity": 2
+}
+
+### Reservasi rollback
+POST {{api}}/demo/reservations/rollback
+Authorization: Bearer {{masuk.response.body.$.accessToken}}
+Content-Type: application/json
+
+{
+  "productId": 1,
+  "quantity": 2
+}
+
 ### KIRIM NOTIFIKASI
 POST {{api}}/demo/notifications
 Authorization: Bearer {{masuk.response.body.$.accessToken}}
