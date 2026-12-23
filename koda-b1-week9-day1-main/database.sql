@@ -97,4 +97,12 @@
 
 -- SELECT COUNT(*) AS total_reservations FROM stock_reservations;
 
-SELECT COUNT(*) AS total_notifications FROM resevation_notifications;
+-- SELECT COUNT(*) AS total_notifications FROM resevation_notifications;
+-- Select id, name, stock, version from products order by id;
+
+DELETE FROM reservation_notifications
+WHERE id IN (1, 3, 4, 5, 6, 7);
+
+SELECT id, event_id, status, created_at FROM reservation_notifications
+WHERE status = 'UNKNOWN'
+ORDER BY id;

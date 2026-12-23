@@ -13,6 +13,12 @@ spring:
       connection-timeout: ${DB_CONNECTION_TIMEOUT:3000}
       idle-timeout: 600000
       max-lifetime: 1800000
+  
+  task:
+    scheduling:
+      pool:
+        size: 2
+      thread-name-prefix: "schedule-"
   jpa:
     hibernate:
       ddl-auto: validate
@@ -77,9 +83,11 @@ logging:
     
 kodastore:
   notification:
-    base-url: ${NOTIFICATION_BASE_URL:http://127.0.0.1:9097}
+    base-url: ${NOTIFICATION_BASE_URL:http://127.0.0.1:9098}
     connect-timeout-ms: 300
     read-timeout-ms: 700
+    status-delay-ms: 5000
+    status-job-enabled: true
   reservation:
     job-enabled: true
     delay-ms: 15000

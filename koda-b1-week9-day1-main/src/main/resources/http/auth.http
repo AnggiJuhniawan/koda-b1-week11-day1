@@ -54,9 +54,13 @@ Authorization: Bearer {{masuk.response.body.$.accessToken}}
 Content-Type: application/json
 
 {
-  "productId": 1,
+  "productId": 6,
   "quantity": 2
 }
+
+### Ambil detail reservasi pertama
+GET {{api}}/reservations/{{reservasiBerhasil.response.body.$.id}}
+Authorization: Bearer {{masuk.response.body.$.accessToken}}
 
 ### Reservasi rollback
 POST {{api}}/demo/reservations/rollback
